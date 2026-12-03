@@ -1,0 +1,9 @@
+Group: one illuminated channel, three outer channels, gamma=1, C=4
+lower endpoint       A=0.0760753602  F_effective=12.659963
+isotropic benchmark  A=0.0951625820  F_effective=16.000000
+fixed widths         A=0.1298967502  F_effective=22.262943
+hexagonal benchmark  A=0.1489008185  F_effective=25.796258
+upper endpoint       A=0.1684454528  F_effective=29.513341
+Both extremizers have the same incident/outer mean widths, 1 and 1.
+Fixed single-pass power means 0.24 and 0.09: [0.0915073640, 0.1548386219]
+Weak-line limits: 1/5 and 3/7. Exact band integration and 500 laws passed.

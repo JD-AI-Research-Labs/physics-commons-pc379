@@ -1,0 +1,7 @@
+count 0: lower 0                response 0                upper 107163/349525
+count 1: lower 3/5              response 3/5              upper 3/5
+count 2: lower 255/341          response 255/341          upper 255/341
+count 3: lower 756/1705         response 262143/349525    upper 262143/349525
+sharp lower 765/1364 = 0.5608504399
+sharp upper 222822/349525 = 0.6374994636
+All shapes, all pair moments and both supporting quadratics checked exactly.

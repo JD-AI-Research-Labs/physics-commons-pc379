@@ -1,0 +1,13 @@
+Two noncommuting resonances, three ports, one illuminated
+  log area     det-root 2.0662218029, scattering integration 2.0662218029
+  all-port log det-root 5.7805304826, scattering integration 5.7805304826
+  operator branching cap 0.95988788, port log bound 5.5486611750
+  absorption area Lyapunov 1.7230862855, scattering integration 1.7230862855
+  weak material-loss slope 2.0963664670
+    projected log area / loss scale 0.01: 2.0961009452
+    projected log area / loss scale 0.0001: 2.0963638141
+Reciprocal bright-channel comb, both cones and polarizations normalized
+  F_inc=64.000000, F_iso=16.000000, F_hex=25.796258
+  actual absorptance 0.577568705; isotropic 0.273850963, hexagonal 0.403051929
+  Jensen envelope from actual projected log 0.577569471
+  fraction required to beat both in flat-comb limit: 0.55827251
