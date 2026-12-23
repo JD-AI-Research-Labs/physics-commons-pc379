@@ -81,8 +81,13 @@ def check_band(n, i, qlo, qhi, slo, shi):
             values.append(directional_ratio(n, p, qlo/k, qhi/k, delta))
     assert min(values) > bound
     print(f"n={n:g}, sin(theta_i)={i:g}, fractional bandwidth={shi-slo:.2f}")
-    print(f"  b in [{bmin:.9f}, {bmax:.9f}], escape branching <= {emission_cap:.9f}")
-    print(f"  F/F_iso analytic floor {bound:.8f}, periodic benchmark {periodic:.8f}")
+    # Round printed interval boundaries outwards.
+    left = math.floor(bmin * 10**9) / 10**9
+    right = math.ceil(bmax * 10**9) / 10**9
+    cap = math.ceil(emission_cap * 10**9) / 10**9
+    assert left <= bmin < bmax <= right and emission_cap <= cap
+    print(f"  b in [{left:.9f}, {right:.9f}], escape branching <= {cap:.9f}")
+    print(f"  F/F_iso analytic floor {math.floor(bound * 10**8) / 10**8:.8f}, periodic benchmark {periodic:.8f}")
     print(f"  independent disk-area integration, 28 samples: [{min(values):.8f}, "
           f"{max(values):.8f}]")
 

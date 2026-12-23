@@ -3,14 +3,14 @@ hyperuniform q=1.00e-04  diffuse S=5.1999589989e-05  S/q^2=5199.95900
 hyperuniform q=5.00e-05  diffuse S=1.3000130623e-05  S/q^2=5200.05225
 hyperuniform q=2.50e-05  diffuse S=3.2500472265e-06  S/q^2=5200.07556
 uniform film band: Lorentz weight >= 1.753207, |c|^2 <= 2.061533
-near sum >= 2.447867, seven far triples <= 0.009559, signed absorption >= 0.304789, forward >= 0.274570
+near sum >= 2.447867, seven far triples <= 0.009559, signed absorption >= 0.304788, forward >= 0.274569
 hyperuniform disk example: expected centers 0.779127544, sufficient 0 < t < 2.269932e-46
 static normal coefficient 1.562500000000, exact 25/16
 finite caps, hyper=0, u=0.99, angle=0.00  cubic absorption 1.638878647  real forward chain 0.781275237
 finite caps, hyper=0, u=1.01, angle=0.73  cubic absorption 1.283214300  real forward chain 0.676192689
 finite caps, hyper=1, u=1.0, angle=0.60  cubic absorption 1.411847383  real forward chain 0.705923691
-PEC certified: |E_center|^2 >= 3.873387, image <= 8.924e-08, signed hyperuniform absorption >= 1.144873
-PEC entire octave: |E_center|^2 >= 1.893408, signed absorption >= 0.282086
+PEC certified: |E_center|^2 >= 3.873386, image <= 8.924e-08, signed hyperuniform absorption >= 1.144873
+PEC entire octave: |E_center|^2 >= 1.893408, signed absorption >= 0.282085
 PEC finite caps, TE, u=0.99, angle 10 deg: signed cubic absorption 6.616092782
 PEC finite caps, TM, u=1.01, angle 10 deg: signed cubic absorption 5.688561972
 PEC finite caps, TM, u=0.5, angle 10 deg: signed cubic absorption 4.829848422

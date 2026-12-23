@@ -1,13 +1,22 @@
 """Pair homometry, exact three-cap Maxwell coefficient checks, and rigorous margins."""
 import cmath
 from itertools import permutations, product
-from math import cos, exp, pi, sin, sqrt
+from math import ceil, cos, exp, floor, pi, sin, sqrt
 
 A = list(product((0, 1), repeat=3))
 B = [bits for bits in A if sum(bits) % 2 == 0]
 NEAR = (-1, 0, 1)
 FAR = (50, 100, 150)
 CAP = 1e-4
+
+
+def lower6(value):
+    """Report a six-decimal lower bound, rounded outwards."""
+    return floor(1e6*value)/1e6
+
+
+def upper6(value):
+    return ceil(1e6*value)/1e6
 
 
 def positions(bits, hyper):
@@ -155,8 +164,8 @@ def mirror_checks():
     far = 7*6*3*2.1*4*(gf+image)*(2+kp)
     lower = 2.5*1.74*3.86-6*3*2.1*err-far
     assert min_field>3.86 and lower>8
-    print(f"PEC certified: |E_center|^2 >= {min_field:.6f}, image <= {image:.3e},"
-          f" signed hyperuniform absorption >= {lower/8:.6f}")
+    print(f"PEC certified: |E_center|^2 >= {lower6(min_field):.6f}, image <= {image:.3e},"
+          f" signed hyperuniform absorption >= {lower6(lower/8):.6f}")
     h_oct = k0
     im_oct = 2/(2*depth)**3+2*h_oct*h_oct/(2*depth)
     kp_oct = 24*CAP/v**4+2*h_oct*h_oct/v+im_oct
@@ -164,7 +173,7 @@ def mirror_checks():
     field_oct = 4*sin(pi*cos(angle)/4)**2*cos(angle)**2
     err_oct = 4*(4+kp_oct)*kp_oct+32*h_oct*(1+CAP)
     lo_oct = (5*field_oct - 36*err_oct - 7*36*4*far_oct*(2+kp_oct))/8
-    print(f"PEC entire octave: |E_center|^2 >= {field_oct:.6f}, signed absorption >= {lo_oct:.6f}")
+    print(f"PEC entire octave: |E_center|^2 >= {lower6(field_oct):.6f}, signed absorption >= {lower6(lo_oct):.6f}")
     assert lo_oct>.2820
     for tm,freq in [(False,.99),(True,1.01),(True,.5)]:
         total = 0.
@@ -197,9 +206,9 @@ def bounds():
     lorentz_low = 4*(3*amin**2-1.01**2)/(amax**2+1.01**2)**2
     lorentz_high = 4/(amin**2+0.99**2)
     assert lorentz_low>1.74 and lorentz_high<2.1
-    print(f"uniform film band: Lorentz weight >= {lorentz_low:.6f}, |c|^2 <= {lorentz_high:.6f}")
-    print(f"near sum >= {lower_a:.6f}, seven far triples <= {far:.6f}, "
-          f"signed absorption >= {(lower_a-far)/8:.6f}, forward >= {lower_f/8:.6f}")
+    print(f"uniform film band: Lorentz weight >= {lower6(lorentz_low):.6f}, |c|^2 <= {upper6(lorentz_high):.6f}")
+    print(f"near sum >= {lower6(lower_a):.6f}, seven far triples <= {upper6(far):.6f}, "
+          f"signed absorption >= {lower6((lower_a-far)/8):.6f}, forward >= {lower6(lower_f/8):.6f}")
     assert lower_a>2.4 and far<.011 and lower_a-far>2 and lower_f>2
     # Finite disk, strictly include centers within 249 of center. H and volume enclose film.
     r,d,cell,k0 = 400.,1.,500.,0.0001

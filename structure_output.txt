@@ -5,6 +5,6 @@ n=1.25, sin(theta_i)=0.01, fractional bandwidth=0.03
   F/F_iso analytic floor 3.87177506, periodic benchmark 3.55612070
   independent disk-area integration, 28 samples: [4.28961335, 12.69796723]
 n=1.1, sin(theta_i)=0.002, fractional bandwidth=0.06
-  b in [1.031009709, 1.099628866], escape branching <= 0.321990905
-  F/F_iso analytic floor 3.68054519, periodic benchmark 3.61313175
+  b in [1.031009708, 1.099628866], escape branching <= 0.321990906
+  F/F_iso analytic floor 3.68054518, periodic benchmark 3.61313175
   independent disk-area integration, 28 samples: [3.74787164, 22.60856185]
